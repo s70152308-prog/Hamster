@@ -1,0 +1,112 @@
+:root {
+  --bg: #3a0d1c;
+  --panel: #54182b;
+  --line: #7a2a41;
+  --gold: #ffc247;
+  --text: #fff4e2;
+  --muted: #e0b3ae;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+html, body, #root { height: 100%; overflow: hidden; }
+
+body {
+  background: radial-gradient(circle at 50% 48%, #7d2038, var(--bg) 62%);
+  color: var(--text);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button { font: inherit; color: inherit; border: none; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+
+.game {
+  height: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 14px 16px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Верх: игрок, уровень, монеты */
+.top { width: 100%; display: flex; justify-content: space-between; gap: 12px; font-size: 15px; }
+.player { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.income { color: var(--gold); white-space: nowrap; }
+
+.coins { display: flex; align-items: center; gap: 10px; font-size: 42px; font-weight: 800;
+         line-height: 1.1; font-variant-numeric: tabular-nums; }
+.coin { width: 36px; height: 36px; border-radius: 50%; background: var(--gold);
+        border: 4px solid #d98f1b; }
+
+.level { width: 100%; font-size: 14px; }
+.level-text { display: flex; justify-content: space-between; color: var(--muted); }
+.track { height: 8px; margin-top: 5px; border-radius: 4px; background: var(--panel); overflow: hidden; }
+.track div { height: 100%; width: 0; border-radius: 4px; background: var(--gold); }
+
+/* Хомяк */
+.stage { flex: 1; min-height: 0; width: 100%; display: grid; place-items: center; }
+.hero {
+  width: min(72vw, 44vh, 320px);
+  aspect-ratio: 1;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 8px solid #d98f1b;
+  box-shadow: 0 10px 0 #a5620c;
+  touch-action: none;       /* чтобы можно было тапать несколькими пальцами */
+  transition: transform 0.06s, box-shadow 0.06s;
+}
+.hero.pressed { transform: translateY(6px) scale(0.97); box-shadow: 0 4px 0 #a5620c; }
+.hero svg { display: block; width: 100%; height: 100%; pointer-events: none; }
+
+/* Вылетающие «+1» */
+.plus {
+  position: fixed;
+  z-index: 5;
+  font-size: 32px;
+  font-weight: 800;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  animation: fly 0.8s ease-out forwards;
+}
+@keyframes fly { to { transform: translate(-50%, -140px); opacity: 0; } }
+
+/* Низ: энергия и магазин */
+.bottom { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.energy { font-weight: 600; font-variant-numeric: tabular-nums; }
+.open-shop { padding: 14px 22px; border-radius: 14px; background: var(--gold); color: #3a0d1c; font-weight: 700; }
+
+/* Магазин */
+dialog {
+  width: 100%;
+  max-width: 480px;
+  max-height: 85%;
+  margin: auto auto 0;
+  padding: 18px 16px 24px;
+  border: none;
+  border-radius: 22px 22px 0 0;
+  background: var(--panel);
+  color: var(--text);
+}
+dialog::backdrop { background: rgb(0 0 0 / 0.55); }
+.shop-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.shop-head h2 { font-size: 21px; }
+.close-shop { width: 44px; height: 44px; border-radius: 12px; background: var(--line); font-size: 22px; }
+.item { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+.item .icon { font-size: 30px; }
+.item .info { flex: 1; min-width: 0; line-height: 1.3; }
+.item small { display: block; color: var(--muted); font-size: 14px; }
+.buy { min-width: 92px; min-height: 44px; padding: 0 12px; border-radius: 12px; background: var(--gold);
+       color: #3a0d1c; font-weight: 700; }
+.buy:disabled { background: var(--line); color: var(--muted); cursor: default; }
+
+@media (prefers-reduced-motion: reduce) {
+  .plus { animation-duration: 0.01s; }
+  .hero { transition: none; }
+}
